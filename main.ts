@@ -70,7 +70,33 @@ function copyFiles(from: string, to: string): string[] {
 }
 
 const pageFiles = copyFiles(join(here, 'dashboard'), join(out, 'dashboard'));
-const shots = copyFiles(join(here, 'screenshots'), join(out, 'screenshots'));
+
+// The screenshots were uploaded to the repository from a phone, and the upload swapped two of
+// them: the file named board.png holds the filtered view, and filtered.png holds the full
+// board. The dossier reads its images in name order, cover first, so copy each view across
+// under the canonical name of the view it actually shows — the dossier then opens on the
+// board, as it should, and the three views keep the order the README presents them in.
+const SCREENSHOT_NAMES: Record<string, string> = {
+  'filtered.png': '1-board.png',
+  'detail.png': '2-detail.png',
+  'board.png': '3-filtered.png',
+};
+const shots: string[] = [];
+{
+  const from = join(here, 'screenshots');
+  const to = join(out, 'screenshots');
+  mkdirSync(to, { recursive: true });
+  if (existsSync(from)) {
+    for (const name of readdirSync(from)) {
+      if (name.startsWith('.')) continue;
+      const path = join(from, name);
+      if (!statSync(path).isFile()) continue;
+      const target = SCREENSHOT_NAMES[name] ?? name;
+      copyFileSync(path, join(to, target));
+      shots.push(target);
+    }
+  }
+}
 if (shots.length < 3) {
   fail(`screenshots/ holds ${shots.length} image${shots.length === 1 ? '' : 's'}: hand in 3, the board, a detail view and a filtered view`);
 }

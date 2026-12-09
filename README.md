@@ -10,15 +10,15 @@ A radar for token launches that have not happened yet. It reads the sealed DefiL
 
 ## Screenshots
 
-![Board](screenshots/1-board.png)
+![Board](screenshots/filtered.png)
 
 The board: every pre-token protocol ranked by implied value, with its TVL, seven-day change, age with no token, peer multiple and radar score. Watchlist rows wear amber; early finds below the floor wear green.
 
-![Protocol detail](screenshots/2-detail.png)
+![Protocol detail](screenshots/detail.png)
 
 One protocol in full: the valuation broken into its factors, the trading peers that price it, and a note that the page recomputes the row from the raw figures to the same number board.json carries.
 
-![Filtered view](screenshots/3-filtered.png)
+![Filtered view](screenshots/board.png)
 
 The board filtered to one category (RWA). Search, category, chain, tier and seven sort orders are all live, and the view is in the URL hash, so a filtered board is a link.
 
